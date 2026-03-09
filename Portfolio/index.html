@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gamerbuzz Portfolio</title>
+
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<style>
+/* ---------- GENERAL ---------- */
+html { scroll-behavior: smooth; }
+body { margin:0; font-family: 'Press Start 2P', cursive; background:#050505; color:white; overflow-x:hidden; }
+
+/* ---------- HERO SECTION ---------- */
+.hero {
+  position: relative; height:100vh; display:flex; align-items:center; justify-content:center; flex-direction:column; text-align:center;
+}
+.hero h1 { font-size: 3rem; color:#5EBA7D; text-shadow: 0 0 20px #5EBA7D, 0 0 40px #5EBA7D; }
+.hero p { font-size: 1rem; opacity:0.7; margin-top:10px; }
+
+/* ---------- PARTICLE GALAXY ---------- */
+#particles-js { position: fixed; width:100%; height:100%; z-index:-1; }
+
+/* ---------- NAVBAR ---------- */
+nav { display:flex; justify-content:space-between; align-items:center; padding:20px 8%; background:#000; border-bottom:1px solid #222; position:sticky; top:0; z-index:10; }
+nav h2 { color:#5EBA7D; }
+nav ul { display:flex; gap:30px; list-style:none; }
+nav a { text-decoration:none; color:white; opacity:.8; transition:.3s; }
+nav a:hover { opacity:1; color:#5EBA7D; }
+.contact-btn { background:#5EBA7D; padding:8px 18px; border-radius:8px; }
+
+/* ---------- SECTIONS ---------- */
+section { padding:100px 10%; text-align:center; }
+h1 { font-size:40px; margin-bottom:10px; }
+.sub { opacity:.6; margin-bottom:40px; }
+
+/* ---------- CARDS ---------- */
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:30px; }
+.card {
+  background: rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.08);
+  padding:30px; border-radius:15px; text-align:left;
+  backdrop-filter: blur(10px);
+  transition: all 0.4s;
+}
+.card:hover {
+  transform: translateY(-10px) scale(1.02);
+  border-color:#5EBA7D;
+  box-shadow:0 0 30px #5EBA7D80, 0 0 60px #5EBA7D40 inset;
+}
+
+/* ---------- SKILL BARS ---------- */
+.skill { margin-bottom:20px; text-align:left; }
+.skill span { display:block; margin-bottom:6px; }
+.bar { height:8px; background:#222; border-radius:10px; overflow:hidden; }
+.progress {
+  height:100%;
+  width:0%;
+  background:#5EBA7D;
+  border-radius:10px;
+  transition: width 2s ease;
+}
+
+/* ---------- TIMELINE ---------- */
+.timeline { max-width:800px; margin:auto; text-align:left; position:relative; }
+.timeline::before { content:""; position:absolute; left:20px; top:0; bottom:0; width:4px; background:#5EBA7D; border-radius:2px; }
+.timeline-item { position:relative; margin-bottom:40px; padding-left:60px; }
+.timeline-item h3 { margin-bottom:5px; color:#5EBA7D; }
+.timeline-item::before {
+  content:""; position:absolute; left:12px; top:0; width:16px; height:16px; border-radius:50%;
+  background:#5EBA7D; border:2px solid #000;
+}
+
+/* ---------- CONTACT ---------- */
+.contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:40px; margin-top:40px; }
+.contact-card { background:rgba(255,255,255,0.03); padding:30px; border-radius:15px; border:1px solid rgba(255,255,255,0.08); }
+.discord-btn { margin-top:10px; display:inline-block; padding:10px 20px; background:#5865F2; border-radius:8px; text-decoration:none; color:white; }
+
+/* ---------- FOOTER ---------- */
+footer { margin-top:80px; padding:30px; opacity:.6; }
+
+/* ---------- MINECRAFT BLOCKS ---------- */
+.minecraft-bg {
+  position:absolute;
+  width:100%;
+  height:100%;
+  z-index:-2;
+  background: repeating-linear-gradient(
+    45deg,
+    #1f1f1f 0 10px,
+    #2b2b2b 10px 20px
+  );
+  animation: moveBlocks 15s linear infinite;
+}
+@keyframes moveBlocks {
+  0% { background-position:0 0; }
+  100% { background-position:200px 200px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles-js"></div>
+<div class="minecraft-bg"></div>
+
+<!-- Wsp My Nga its Gamerbuzz ;) -->
+<nav>
+  <h2>Gamerbuzz</h2>
+  <ul>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#strengths">Strengths</a></li>
+    <li><a href="#roles">Roles</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="contact-btn">Contact</a>
+</nav>
+
+<!-- Hello -->
+<section class="hero">
+  <h1 data-aos="fade-down">Hello, I'm Gamerbuzz</h1>
+  <p data-aos="fade-up" data-aos-delay="200">Minecraft community manager & server expert</p>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <h1 data-aos="fade-right">Skills</h1>
+  <p class="sub" data-aos="fade-right" data-aos-delay="100">Technical & community management skills</p>
+
+  <div class="skill" data-aos="fade-left" data-aos-delay="200">
+    <span>Minecraft Server Management</span>
+    <div class="bar"><div class="progress" data-width="90%"></div></div>
+  </div>
+
+  <div class="skill" data-aos="fade-left" data-aos-delay="300">
+    <span>Plugin Configuration</span>
+    <div class="bar"><div class="progress" data-width="85%"></div></div>
+  </div>
+
+  <div class="skill" data-aos="fade-left" data-aos-delay="400">
+    <span>Discord Community Management</span>
+    <div class="bar"><div class="progress" data-width="72%"></div></div>
+  </div>
+    <div class="skill" data-aos="fade-left" data-aos-delay="400">
+    <span>Tier Management</span>
+    <div class="bar"><div class="progress" data-width="92%"></div></div>
+  </div>
+</section>
+
+<!-- STRENGTHS -->
+<section id="strengths">
+  <h1 data-aos="fade-up">Professional Strengths</h1>
+  <p class="sub" data-aos="fade-up" data-aos-delay="100">What sets Gamerbuzz apart</p>
+  <div class="grid">
+    <div class="card" data-aos="zoom-in">Leadership<br><small>Manage staff & organize communities</small></div>
+    <div class="card" data-aos="zoom-in" data-aos-delay="100">Communication<br><small>Clear communication with players & staff</small></div>
+    <div class="card" data-aos="zoom-in" data-aos-delay="200">Performance Under Pressure<br><small>Remain calm in high activity servers</small></div>
+    <div class="card" data-aos="zoom-in" data-aos-delay="300">Long-term Growth<br><small>Focused on building stable communities</small></div>
+  </div>
+</section>
+
+<!-- ROLES -->
+<section id="roles">
+  <h1 data-aos="fade-right">Roles I Can Provide</h1>
+  <div class="grid">
+    <div class="card" data-aos="flip-left">Staff Manager<ul><li>Recruit staff</li><li>Monitor performance</li><li>Train moderators</li></ul></div>
+    <div class="card" data-aos="flip-left" data-aos-delay="100">Community Manager<ul><li>Engage community</li><li>Moderate discussions</li><li>Host events</li></ul></div>
+    <div class="card" data-aos="flip-left" data-aos-delay="200">Server Developer<ul><li>Configure plugins</li><li>Optimize performance</li><li>Manage updates</li></ul></div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <h1 data-aos="fade-right">Experience</h1>
+  <div class="timeline">
+     <div class="timeline-item" data-aos="fade-up"><h3>2022 — Minecraft Server Partnership Manager</h3><p>Manager Partnership for server.</p></div>
+     <div class="timeline-item" data-aos="fade-up"><h3>2023 — Minecraft Server TierTester</h3><p>Tier Tester in official mctiers.</p></div>
+    <div class="timeline-item" data-aos="fade-up"><h3>2024 — Minecraft Server Staff</h3><p>Moderation and player support.</p></div>
+    <div class="timeline-item" data-aos="fade-up" data-aos-delay="100"><h3>2025 — Community Manager</h3><p>Managed Discord communities and events.</p></div>
+    <div class="timeline-item" data-aos="fade-up" data-aos-delay="200"><h3>2026 — Server Manager/Tier Manager</h3><p>Configured plugins and handled server infrastructure/Manage tiers for minecraft server.</p></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h1 data-aos="fade-down">Contact</h1>
+  <div class="contact-grid">
+    <div class="contact-card" data-aos="fade-right">
+      <h3>Email</h3>
+      <p>gamerbuzz444@gmail.com</p>
+    </div>
+    <div class="contact-card" data-aos="fade-left">
+      <h3>Discord</h3>
+      <p>laudikhaumuji_.</p>
+      <a class="discord-btn" href="https://discord.com" target="_blank"><i class="fab fa-discord"></i> Message on Discord</a>
+    </div>
+  </div>
+  <footer>© 2026 Gamerbuzz</footer>
+</section>
+
+
+<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<script>
+
+AOS.init({ duration: 1000 });
+
+
+particlesJS("particles-js", {
+  particles: {
+    number: { value: 120 },
+    color: { value: "#5EBA7D" },
+    shape: { type: "circle" },
+    opacity: { value: 0.5 },
+    size: { value: 2 },
+    move: { speed: 1, enable:true },
+    line_linked: { enable: true, distance: 150, color: "#5EBA7D", opacity:0.2, width:1 }
+  }
+});
+
+
+const skills = document.querySelectorAll('.progress');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      const bar = entry.target;
+      bar.style.width = bar.getAttribute('data-width');
+      observer.unobserve(bar);
+    }
+  });
+}, { threshold: 0.5 });
+
+skills.forEach(skill => observer.observe(skill));
+</script>
+
+</body>
+</html>
